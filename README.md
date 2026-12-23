@@ -44,10 +44,6 @@ A powerful cross-platform GUI application for comparing and synchronizing databa
 - Quick connect with saved credentials
 - Support for different database types
 
-## Screenshots
-
-<!-- Add screenshots here -->
-
 ## Installation
 
 ### Download Pre-built Binaries
