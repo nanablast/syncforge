@@ -46,7 +46,23 @@
 
 ## 截图
 
-<!-- 在此添加截图 -->
+### 结构对比
+![结构对比](docs/screenshots/schema-compare.png)
+
+### 数据同步
+![数据同步](docs/screenshots/data-sync.png)
+
+### 表浏览器
+表结构与索引：
+
+![表浏览器 - 结构](docs/screenshots/table-browser.png)
+
+表数据与分页：
+
+![表浏览器 - 数据](docs/screenshots/table-browser-data.png)
+
+### 连接管理
+![连接管理](docs/screenshots/connections.png)
 
 ## 安装
 

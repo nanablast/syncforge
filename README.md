@@ -44,6 +44,26 @@ A powerful cross-platform GUI application for comparing and synchronizing databa
 - Quick connect with saved credentials
 - Support for different database types
 
+## Screenshots
+
+### Schema Compare
+![Schema Compare](docs/screenshots/schema-compare.png)
+
+### Data Sync
+![Data Sync](docs/screenshots/data-sync.png)
+
+### Table Browser
+Table structure and indexes:
+
+![Table Browser - Structure](docs/screenshots/table-browser.png)
+
+Table data with pagination:
+
+![Table Browser - Data](docs/screenshots/table-browser-data.png)
+
+### Connection Management
+![Connection Management](docs/screenshots/connections.png)
+
 ## Installation
 
 ### Download Pre-built Binaries
