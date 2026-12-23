@@ -10,6 +10,10 @@
 ![Go](https://img.shields.io/badge/Go-1.21+-00ADD8?logo=go)
 ![Vue](https://img.shields.io/badge/Vue-3-4FC08D?logo=vue.js)
 ![License](https://img.shields.io/badge/license-MIT-green)
+![Release](https://img.shields.io/github/v/release/nanablast/syncforge)
+![Downloads](https://img.shields.io/github/downloads/nanablast/syncforge/total)
+
+![SyncForge 结构对比](docs/screenshots/schema-compare.png)
 
 ## 为什么选择 SyncForge？
 
@@ -170,7 +174,7 @@ wails build -platform linux/amd64         # Linux 64位
 | 功能 | SyncForge | Navicat | DBeaver |
 |------|-----------|---------|---------|
 | 价格 | **免费** | ¥1000+ | 免费/付费 |
-| 结构比对 | ✅ | ✅ | 需插件 |
+| 结构比对 | ✅ | ✅ | Pro 版 |
 | 数据同步 | ✅ | ✅ | 有限支持 |
 | 跨平台 | ✅ | ✅ | ✅ |
 | 开源 | ✅ | ❌ | ✅ |
@@ -179,10 +183,6 @@ wails build -platform linux/amd64         # Linux 64位
 ## 贡献
 
 欢迎贡献代码！请随时提交 Pull Request。
-
-## 关键词
-
-数据库同步, 结构对比, 数据同步工具, 数据库迁移, MySQL同步, PostgreSQL同步, SQLite同步, SQL Server同步, Navicat替代, Navicat免费替代品, 数据库对比, 表结构对比, 数据库工具, 跨平台数据库工具, 免费数据库工具, 开源数据库同步, 数据库差异对比
 
 ## 许可证
 
