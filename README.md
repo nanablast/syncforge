@@ -10,6 +10,10 @@ A powerful cross-platform GUI application for comparing and synchronizing databa
 ![Go](https://img.shields.io/badge/Go-1.21+-00ADD8?logo=go)
 ![Vue](https://img.shields.io/badge/Vue-3-4FC08D?logo=vue.js)
 ![License](https://img.shields.io/badge/license-MIT-green)
+![Release](https://img.shields.io/github/v/release/nanablast/syncforge)
+![Downloads](https://img.shields.io/github/downloads/nanablast/syncforge/total)
+
+![SyncForge Schema Compare](docs/screenshots/schema-compare.png)
 
 ## Why SyncForge?
 
@@ -170,7 +174,7 @@ Saved connections are stored in:
 | Feature | SyncForge | Navicat | DBeaver |
 |---------|-----------|---------|---------|
 | Price | **Free** | $$$$ | Free/Paid |
-| Schema Compare | ✅ | ✅ | Plugin |
+| Schema Compare | ✅ | ✅ | Pro only |
 | Data Sync | ✅ | ✅ | Limited |
 | Cross-Platform | ✅ | ✅ | ✅ |
 | Open Source | ✅ | ❌ | ✅ |
@@ -179,10 +183,6 @@ Saved connections are stored in:
 ## Contributing
 
 Contributions are welcome! Please feel free to submit a Pull Request.
-
-## Keywords
-
-database sync, schema compare, data synchronization, database migration, MySQL sync, PostgreSQL sync, SQLite sync, SQL Server sync, Navicat alternative, database diff, schema diff, table compare, database tool, cross-platform database, free database tool, open source database sync
 
 ## License
 
