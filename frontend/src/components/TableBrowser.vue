@@ -86,7 +86,7 @@
                 </tr>
               </thead>
               <tbody>
-                <tr v-for="col in tableStructure.columns" :key="col.name">
+                <tr v-for="col in (tableStructure.columns || [])" :key="col.name">
                   <td class="col-name">{{ col.name }}</td>
                   <td class="col-type">{{ col.type }}</td>
                   <td>{{ col.nullable }}</td>
@@ -98,7 +98,7 @@
             </table>
           </div>
 
-          <div class="section" v-if="tableStructure && tableStructure.indexes.length > 0">
+          <div class="section" v-if="tableStructure && (tableStructure.indexes || []).length > 0">
             <h4>{{ t('browser.indexes') }}</h4>
             <table class="structure-table">
               <thead>
@@ -109,7 +109,7 @@
                 </tr>
               </thead>
               <tbody>
-                <tr v-for="(idx, i) in tableStructure.indexes" :key="i">
+                <tr v-for="(idx, i) in (tableStructure.indexes || [])" :key="i">
                   <td>{{ idx.name }}</td>
                   <td>{{ idx.column }}</td>
                   <td>{{ idx.nonUnique === 0 ? t('browser.yes') : t('browser.no') }}</td>

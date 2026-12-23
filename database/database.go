@@ -370,10 +370,16 @@ func scanMySQLInt(val interface{}) int {
 	}
 }
 
-func getMySQLTableInfo(db *sql.DB, tableName string) (*TableInfo, error) {
-	info := &TableInfo{
-		Name: tableName,
+func newTableInfo(tableName string) *TableInfo {
+	return &TableInfo{
+		Name:    tableName,
+		Columns: []ColumnInfo{},
+		Indexes: []IndexInfo{},
 	}
+}
+
+func getMySQLTableInfo(db *sql.DB, tableName string) (*TableInfo, error) {
+	info := newTableInfo(tableName)
 
 	quotedTable := quoteIdentifier(MySQL, tableName)
 
@@ -493,9 +499,7 @@ func getPostgreSQLSchema(config ConnectionConfig) (*SchemaInfo, error) {
 }
 
 func getPostgreSQLTableInfo(db *sql.DB, tableName string) (*TableInfo, error) {
-	info := &TableInfo{
-		Name: tableName,
-	}
+	info := newTableInfo(tableName)
 
 	colRows, err := db.Query(`
 		SELECT
@@ -634,9 +638,7 @@ func getSQLiteSchema(config ConnectionConfig) (*SchemaInfo, error) {
 }
 
 func getSQLiteTableInfo(db *sql.DB, tableName string) (*TableInfo, error) {
-	info := &TableInfo{
-		Name: tableName,
-	}
+	info := newTableInfo(tableName)
 
 	var createSQL string
 	err := db.QueryRow("SELECT sql FROM sqlite_master WHERE type='table' AND name=?", tableName).Scan(&createSQL)
@@ -821,9 +823,7 @@ func formatSQLServerType(dataType string, charMaxLen, numPrecision, numScale sql
 }
 
 func getSQLServerTableInfo(db *sql.DB, tableName string) (*TableInfo, error) {
-	info := &TableInfo{
-		Name: tableName,
-	}
+	info := newTableInfo(tableName)
 
 	colRows, err := db.Query(`
 		SELECT COLUMN_NAME, DATA_TYPE, CHARACTER_MAXIMUM_LENGTH, NUMERIC_PRECISION, NUMERIC_SCALE, IS_NULLABLE, COLUMN_DEFAULT, ORDINAL_POSITION

@@ -2,6 +2,7 @@ package database
 
 import (
 	"database/sql"
+	"encoding/json"
 	"net/url"
 	"path/filepath"
 	"strings"
@@ -320,6 +321,22 @@ func TestSQLiteEndToEndSchemaAndDataSync(t *testing.T) {
 
 	if _, hasView := srcSchema.Tables["v_items"]; hasView {
 		t.Fatal("view v_items should not be included in schema tables")
+	}
+
+	// Tables without explicit indexes must return empty arrays (not null) for the UI.
+	emptyStructure, err := GetTableStructure(srcCfg, "empty_tbl")
+	if err != nil {
+		t.Fatalf("GetTableStructure(empty_tbl) failed: %v", err)
+	}
+	if emptyStructure.Columns == nil || emptyStructure.Indexes == nil {
+		t.Fatalf("expected non-nil columns/indexes, got columns=%v indexes=%v", emptyStructure.Columns, emptyStructure.Indexes)
+	}
+	rawStructure, err := json.Marshal(emptyStructure)
+	if err != nil {
+		t.Fatalf("json.Marshal(empty_tbl structure) failed: %v", err)
+	}
+	if !strings.Contains(string(rawStructure), `"indexes":[]`) {
+		t.Fatalf("expected indexes to marshal as [], got: %s", rawStructure)
 	}
 
 	schemaDiffs := CompareSchemasWithDialect(srcSchema, dstSchema, SQLite)
